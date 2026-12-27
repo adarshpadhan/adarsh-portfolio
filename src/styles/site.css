@@ -1392,7 +1392,7 @@ button {
   color: var(--muted);
 }
 
-.footer-cta {
+.footer-email {
   display: inline-block;
   max-width: 100%;
   font-family: var(--font-sans);
@@ -1407,11 +1407,11 @@ button {
   transition: opacity 0.25s ease;
 }
 
-.footer-cta:hover {
+.footer-email:hover {
   opacity: 0.72;
 }
 
-.footer-cta span {
+.footer-email span {
   display: inline-block;
   margin-left: 0.2em;
   font-family: var(--font-serif);
@@ -1420,7 +1420,7 @@ button {
   transition: transform 0.25s ease;
 }
 
-.footer-cta:hover span {
+.footer-email:hover span {
   transform: translate(4px, -4px);
 }
 
