@@ -1,0 +1,267 @@
+---
+import '../styles/site.css'
+import '../styles/mobile.css'
+
+export interface Props {
+  title?: string
+  description?: string
+  canonical?: string
+  currentPath?: '/' | '/about'
+}
+
+const github = 'https://github.com/adarshpadhan'
+const {
+  title = 'Adarsh Kumar Padhan — Developer Portfolio',
+  description = 'Portfolio of Adarsh Kumar Padhan, a developer building web applications, AI-powered tools, and core systems.',
+  canonical = 'https://adarsh.runloop.in/',
+  currentPath = '/',
+} = Astro.props
+---
+
+<!doctype html>
+<html lang="en" class="dark" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#050505" />
+    <meta name="description" content={description} />
+    <meta name="keywords" content="software developer, web development, AI tools, core systems, computer networks, cloud, portfolio, Adarsh Kumar Padhan" />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="https://adarsh.runloop.in/adarsh_portfolio.png" />
+    <meta property="og:site_name" content="Adarsh Kumar Padhan Portfolio" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content="https://adarsh.runloop.in/adarsh_portfolio.png" />
+    <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml" />
+    <link rel="shortcut icon" href="/favicon.svg?v=3" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/favicon.svg?v=3" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      (() => {
+        document.documentElement.classList.add('js')
+        if ('scrollRestoration' in history) {
+          history.scrollRestoration = 'manual'
+        }
+        const navEntry = performance.getEntriesByType?.('navigation')?.[0]
+        const isReload = navEntry && navEntry.type === 'reload'
+        if (isReload) {
+          if (location.hash) {
+            history.replaceState(null, '', location.pathname + location.search)
+          }
+          window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+        }
+      })()
+    </script>
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Person',
+      name: 'Adarsh Kumar Padhan',
+      url: 'https://adarsh.runloop.in/',
+      jobTitle: 'Software Developer',
+      sameAs: [github],
+    })} />
+    <title>{title}</title>
+  </head>
+  <body id="top">
+    <header class="site-header" id="site-header">
+      <a href="#main-content" class="skip-link visually-hidden">Skip to content</a>
+
+      <a href="/" class="brand" aria-label="Adarsh home">
+        <img class="brand-mark" src="/favicon.svg?v=3" width="24" height="24" alt="" aria-hidden="true" />
+        adarsh<span class="brand-dot" aria-hidden="true"></span>
+      </a>
+
+      <nav
+        class="nav"
+        id="site-nav"
+        aria-label="Primary"
+        data-scrollspy={currentPath === '/' ? 'true' : undefined}
+      >
+        <a href={currentPath === '/' ? '#github' : '/#github'} data-nav="github">Projects</a>
+        <a href={currentPath === '/' ? '#activity' : '/#activity'} data-nav="activity">Activity</a>
+        <a
+          href="/about"
+          class={currentPath === '/about' ? 'active' : undefined}
+          aria-current={currentPath === '/about' ? 'page' : undefined}
+        >
+          About
+        </a>
+        <a href="#contact" data-nav="contact">Contact</a>
+        <a class="nav-ext" href={github} target="_blank" rel="noreferrer">
+          GitHub <span class="nav-ext-arrow" aria-hidden="true">↗</span>
+        </a>
+      </nav>
+
+      <button class="menu-button" id="menu-button" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="site-nav">
+        <span class="menu-icon" aria-hidden="true">+</span>
+      </button>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+      <slot />
+    </main>
+
+    <footer id="contact" class="footer" tabindex="-1">
+      <div class="footer-top">
+        <div>
+          <p class="footer-kicker">Let’s build something useful</p>
+          <a class="footer-cta" href="mailto:apadhan@outlook.in">
+            apadhan@outlook.in <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <nav class="footer-links-col" aria-label="Footer">
+          <a href={currentPath === '/' ? '#github' : '/#github'}>Projects</a>
+          <a href={currentPath === '/' ? '#activity' : '/#activity'}>Activity</a>
+          <a href="/about" aria-current={currentPath === '/about' ? 'page' : undefined}>About</a>
+          <a href={github} target="_blank" rel="noreferrer">GitHub ↗</a>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-id">
+          <a class="brand" href="/">
+            <img class="brand-mark" src="/favicon.svg?v=3" width="22" height="22" alt="" aria-hidden="true" />
+            adarsh<span class="brand-dot" aria-hidden="true"></span>
+          </a>
+          <p class="copyright">© {new Date().getFullYear()} Adarsh Kumar Padhan. All rights reserved.</p>
+        </div>
+        <a class="back-to-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+      </div>
+    </footer>
+
+    <script>
+      const header = document.querySelector('#site-header')
+      const menuButton = document.querySelector('#menu-button') as HTMLButtonElement | null
+      const nav = document.querySelector('#site-nav')
+
+      // Ensure reloads start cleanly at the top of the page
+      const navEntry = performance.getEntriesByType?.('navigation')?.[0] as PerformanceNavigationTiming | undefined
+      if (navEntry?.type === 'reload') {
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+      }
+      window.addEventListener('pageshow', (e) => {
+        if (e.persisted && !window.location.hash) {
+          window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+        }
+      })
+
+      const syncHeader = () => {
+        header?.classList.toggle('scrolled', window.scrollY > 24)
+      }
+      syncHeader()
+      window.addEventListener('scroll', syncHeader, { passive: true })
+
+      const setMenuOpen = (open: boolean, returnFocus = false) => {
+        nav?.classList.toggle('open', open)
+        menuButton?.setAttribute('aria-expanded', String(open))
+        const icon = menuButton?.querySelector('.menu-icon')
+        if (icon) icon.textContent = open ? '×' : '+'
+        if (!open && returnFocus) menuButton?.focus()
+      }
+
+      menuButton?.addEventListener('click', () => {
+        const isOpen = nav?.classList.contains('open') ?? false
+        setMenuOpen(!isOpen)
+      })
+
+      nav?.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => setMenuOpen(false))
+      })
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && nav?.classList.contains('open')) {
+          setMenuOpen(false, true)
+        }
+      })
+
+      // Reveal sections smoothly on scroll (Safari-safe threshold + bottom guard)
+      const revealEls = Array.from(document.querySelectorAll('.reveal'))
+      const revealAllVisible = () => {
+        const vh = window.innerHeight || document.documentElement.clientHeight
+        const atBottom = window.scrollY + vh >= document.documentElement.scrollHeight - 40
+        revealEls.forEach((el) => {
+          if (el.classList.contains('in-view')) return
+          const rect = el.getBoundingClientRect()
+          if (atBottom || (rect.top < vh && rect.bottom > 0)) {
+            el.classList.add('in-view')
+          }
+        })
+      }
+
+      if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('in-view')
+                revealObserver.unobserve(entry.target)
+              }
+            })
+          },
+          { threshold: 0, rootMargin: '0px' },
+        )
+        revealEls.forEach((el) => revealObserver.observe(el))
+        window.addEventListener('scroll', revealAllVisible, { passive: true })
+        window.addEventListener('hashchange', revealAllVisible)
+        window.addEventListener('resize', revealAllVisible, { passive: true })
+        revealAllVisible()
+      } else {
+        revealEls.forEach((el) => el.classList.add('in-view'))
+      }
+
+      // Highlight active navigation link (native scroll-target-group + IO fallback)
+      if (window.location.pathname === '/') {
+        const sectionLinks = Array.from(document.querySelectorAll('#site-nav a[data-nav]'))
+        if (CSS.supports?.('scroll-target-group: auto')) {
+          const syncAriaCurrent = () => {
+            const current = document.querySelector('#site-nav a[data-nav]:target-current')
+            sectionLinks.forEach((link) => {
+              if (link === current) link.setAttribute('aria-current', 'true')
+              else link.removeAttribute('aria-current')
+            })
+          }
+          syncAriaCurrent()
+          document.addEventListener('scrollend', syncAriaCurrent, { passive: true })
+        } else if ('IntersectionObserver' in window) {
+          const navLinks = new Map<string, Element>()
+          sectionLinks.forEach((el) => {
+            const key = el.getAttribute('data-nav')
+            if (key) navLinks.set(key, el)
+          })
+          const navObserver = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (!entry.isIntersecting) return
+                sectionLinks.forEach((link) => {
+                  link.classList.remove('active')
+                  link.removeAttribute('aria-current')
+                })
+                const active = navLinks.get(entry.target.id)
+                if (active) {
+                  active.classList.add('active')
+                  active.setAttribute('aria-current', 'true')
+                }
+              })
+            },
+            { rootMargin: '-35% 0px -55% 0px' },
+          )
+          ;['github', 'activity', 'contact'].forEach((id) => {
+            const el = document.getElementById(id)
+            if (el) navObserver.observe(el)
+          })
+        }
+      }
+    </script>
+  </body>
+</html>

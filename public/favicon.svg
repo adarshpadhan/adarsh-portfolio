@@ -1,8 +1,52 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
-  <title>Adarsh Kumar Padhan mark</title>
-  <rect width="64" height="64" rx="12" fill="#090909"/>
-  <circle cx="32" cy="32" r="20" fill="none" stroke="#d8ff3e" stroke-width="2"/>
-  <ellipse cx="32" cy="32" rx="27" ry="9" fill="none" stroke="#d8ff3e" stroke-width="2" transform="rotate(-28 32 32)"/>
-  <circle cx="42" cy="23" r="4" fill="#d8ff3e"/>
-  <path d="M18 45 31 18l5 11h10" fill="none" stroke="#f4f4ef" stroke-linecap="square" stroke-linejoin="miter" stroke-width="4"/>
+  <title id="title">Adarsh Kumar Padhan logo</title>
+  <defs>
+    <clipPath id="planet-clip">
+      <circle cx="32" cy="32" r="13.5"/>
+    </clipPath>
+    <linearGradient id="planet-shade" x1="18%" y1="15%" x2="82%" y2="85%">
+      <stop offset="0%" stop-color="#f2f0ea"/>
+      <stop offset="48%" stop-color="#cfcbc2"/>
+      <stop offset="72%" stop-color="#3c3a35"/>
+      <stop offset="100%" stop-color="#0a0a0a"/>
+    </linearGradient>
+    <radialGradient id="belt-fade" cx="50%" cy="50%" r="50%">
+      <stop offset="55%" stop-color="#f2f0ea" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#f2f0ea" stop-opacity="0.5"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Obsidian badge -->
+  <rect width="64" height="64" rx="15" fill="#050505"/>
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="14.25" fill="none" stroke="#f2f0ea" stroke-opacity="0.14" stroke-width="1.5"/>
+
+  <!-- Back orbital belt arc (behind planet) -->
+  <g transform="rotate(-28 32 32)">
+    <path d="M 6.5 32 A 25.5 9.2 0 0 1 57.5 32" fill="none" stroke="url(#belt-fade)" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 10.5 30 A 21.5 7 0 0 1 53.5 30" fill="none" stroke="#f2f0ea" stroke-opacity="0.28" stroke-width="1.1" stroke-dasharray="1.5 3.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Planet body (occludes back arc) -->
+  <circle cx="32" cy="32" r="13.5" fill="#050505"/>
+  <circle cx="32" cy="32" r="13.5" fill="url(#planet-shade)"/>
+  <g clip-path="url(#planet-clip)">
+    <!-- Subtle terminator shadow crescent -->
+    <circle cx="39" cy="38" r="13.5" fill="#050505" fill-opacity="0.82"/>
+    <!-- Subtle crater marks on the lit limb -->
+    <circle cx="26.5" cy="27.5" r="2.1" fill="#050505" fill-opacity="0.22"/>
+    <circle cx="29.8" cy="34.5" r="1.4" fill="#050505" fill-opacity="0.26"/>
+    <circle cx="23.2" cy="33.2" r="1.1" fill="#050505" fill-opacity="0.2"/>
+  </g>
+  <circle cx="32" cy="32" r="13.5" fill="none" stroke="#f2f0ea" stroke-opacity="0.25" stroke-width="0.9"/>
+
+  <!-- Front orbital belt arc + asteroid specks (in front of planet) -->
+  <g transform="rotate(-28 32 32)">
+    <path d="M 57.5 32 A 25.5 9.2 0 0 1 6.5 32" fill="none" stroke="#f2f0ea" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M 54 34.4 A 22.5 7.4 0 0 1 10 34.4" fill="none" stroke="#f2f0ea" stroke-opacity="0.4" stroke-width="1.1" stroke-dasharray="1.2 4" stroke-linecap="round"/>
+    <!-- Distinct asteroid dots -->
+    <circle cx="15" cy="38.2" r="1.6" fill="#f2f0ea"/>
+    <circle cx="48.5" cy="37.5" r="1.9" fill="#f2f0ea"/>
+    <circle cx="52.5" cy="26.8" r="1.2" fill="#f2f0ea" fill-opacity="0.8"/>
+    <circle cx="11.8" cy="27.4" r="1.1" fill="#f2f0ea" fill-opacity="0.65"/>
+  </g>
 </svg>
