@@ -116,9 +116,11 @@ const {
       <div class="footer-top">
         <div>
           <p class="footer-kicker">Let’s build something useful</p>
-          <a class="footer-cta" href="mailto:contact@runloop.in">
-            contact@runloop.in <span aria-hidden="true">↗</span>
-          </a>
+          <a
+            class="footer-cta"
+            href="mailto:contact@runloop.in"
+            set:html={'<!--email_off-->contact@runloop.in<!--/email_off--> <span aria-hidden="true">↗</span>'}
+          />
         </div>
         <nav class="footer-links-col" aria-label="Footer">
           <a href={currentPath === '/' ? '#github' : '/#github'}>Projects</a>
